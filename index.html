@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Sepúlveda — Operator Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --mid: #777;
+    --line: rgba(245,244,240,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 1px;
+    background: var(--white);
+    width: 0%;
+    z-index: 100;
+    transition: width 0.08s linear;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 22px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    mix-blend-mode: difference;
+  }
+
+  .nav-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .nav-role {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 64px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 108px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,244,240,0.5);
+    margin-bottom: 52px;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+
+  .hero-meta-item { padding-right: 32px; }
+
+  .hero-meta-item:not(:last-child) {
+    border-right: 1px solid var(--line);
+    margin-right: 32px;
+  }
+
+  .hero-meta-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-value {
+    font-size: 12px;
+    color: var(--white);
+    opacity: 0.6;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    right: 48px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-scroll-hint::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--mid);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-number {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 64px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 40px 48px 40px 0;
+    border-right: 1px solid var(--line);
+    margin-right: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .stat-item:last-child { border-right: none; margin-right: 0; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6.5vw, 88px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  .stat-desc {
+    font-size: 11.5px;
+    color: var(--mid);
+    line-height: 1.65;
+    max-width: 210px;
+  }
+
+  /* ── HOW I THINK ── */
+  .think-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .think-item {
+    padding: 40px 48px 40px 0;
+    border-right: 1px solid var(--line);
+    margin-right: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .think-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .think-item.visible { opacity: 1; transform: translateY(0); }
+
+  .think-principle {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .think-expand {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── EVIDENCE ── */
+  .narrative-section { padding: 0 48px; }
+  .narrative-section .section-number { padding-top: 100px; }
+
+  .narrative-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 80px;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .narrative-item.visible { opacity: 1; transform: translateY(0); }
+
+  .narr-ctx-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+
+  .narr-ctx-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.45;
+  }
+
+  .narr-body {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(245,244,240,0.6);
+    padding-top: 2px;
+  }
+
+  .arrow { color: var(--mid); margin: 0 5px; font-size: 11px; }
+  .narr-result { color: var(--white); font-weight: 500; }
+
+  /* ── TOOLS ── */
+  .tools-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .tools-col-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tools-list { list-style: none; }
+
+  .tools-list li {
+    font-size: 13px;
+    color: rgba(245,244,240,0.6);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+  }
+
+  .tools-list li:last-child { border-bottom: none; }
+
+  /* ── EDGE + EDU ── */
+  .edge-edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .edge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .edge-title em { font-style: italic; color: var(--mid); }
+
+  .edge-body {
+    font-size: 13px;
+    line-height: 1.85;
+    color: rgba(245,244,240,0.6);
+  }
+
+  .edge-body strong { color: var(--white); font-weight: 500; }
+
+  .edu-col-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-item { margin-bottom: 28px; }
+  .edu-item:last-child { margin-bottom: 0; }
+
+  .edu-item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .edu-item-sub {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    border-bottom: none !important;
+    padding: 100px 48px 80px;
+  }
+
+  .cta-statement {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4.5vw, 58px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  .cta-statement em { font-style: italic; color: var(--mid); }
+
+  .cta-contacts {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cta-contact-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .cta-contact-value {
+    font-size: 13px;
+    color: var(--white);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.25;
+  }
+
+  .footer-meta {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: right;
+    line-height: 1.8;
+    opacity: 0.5;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <span class="nav-name">Michael Sepúlveda</span>
+  <span class="nav-role">Operations & Strategy</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-label">Operator Brief — Built for Tokio School · Operations & Strategy Associate</p>
+  <h1 class="hero-title">
+    I bring structure<br>
+    <em style="color:var(--mid); font-style:italic;">to broken operations</em><br>
+    and make them run.
+  </h1>
+  <p class="hero-subtitle">Turning ambiguity into revenue, systems and execution.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <p class="hero-meta-label">Location</p>
+      <p class="hero-meta-value">Barcelona-based · Madrid & A Coruña office days, no problem — I take AVEs</p>
+    </div>
+    <div class="hero-meta-item">
+      <p class="hero-meta-label">Contact</p>
+      <p class="hero-meta-value">msepulvedac1@gmail.com · (+34) 624 48 66 98</p>
+    </div>
+    <div class="hero-meta-item">
+      <p class="hero-meta-label">Profile</p>
+      <p class="hero-meta-value">linkedin.com/in/sepulveda-michael</p>
+    </div>
+  </div>
+  <span class="hero-scroll-hint">Scroll</span>
+</section>
+
+<!-- ── 01 STATS ── -->
+<section id="s-stats">
+  <p class="section-number">01 — The case in three numbers</p>
+  <div class="stats-grid">
+    <div class="stat-item" data-delay="0">
+      <div class="stat-num" data-target="5" data-prefix="+" data-suffix="%">+0%</div>
+      <p class="stat-desc">Conversion uplift — built and deployed CRM segmentation model adopted by Sales at Papernest</p>
+    </div>
+    <div class="stat-item" data-delay="150">
+      <div class="stat-num" data-target="96" data-prefix="" data-suffix="%">0%</div>
+      <p class="stat-desc">Time reduction — redesigned operational workflow using AI (5 days → under 2 hours)</p>
+    </div>
+    <div class="stat-item" data-delay="300">
+      <div class="stat-num" data-target="35" data-prefix="" data-suffix="">0</div>
+      <p class="stat-desc">Countries — analytical outputs presented to senior leadership at the OAS</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 HOW I THINK ── -->
+<section id="s-think">
+  <p class="section-number">02 — How I think</p>
+  <div class="think-grid">
+    <div class="think-item" data-delay="0">
+      <p class="think-principle">"Most operational problems are structural, not visible."</p>
+      <p class="think-expand">Before proposing solutions, I spend time understanding what people are actually trying to solve. Most teams already know the symptom. The work is finding the structure behind it.</p>
+    </div>
+    <div class="think-item" data-delay="150">
+      <p class="think-principle">"Try simple first. Always."</p>
+      <p class="think-expand">Complex solutions feel rigorous but often create new problems. My default is to exhaust simple interventions before escalating to elaborate ones. If a process fix works, it doesn't need to be elegant.</p>
+    </div>
+    <div class="think-item" data-delay="300">
+      <p class="think-principle">"Curiosity is the actual diagnostic tool."</p>
+      <p class="think-expand">When something isn't working, the first move is to ask better questions, not propose faster solutions. Most operational gaps have a reason. Finding it is usually more valuable than fixing the symptom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 EVIDENCE ── -->
+<section class="narrative-section" id="s-evidence">
+  <p class="section-number">03 — Selected evidence</p>
+
+  <div class="narrative-item" data-delay="0">
+    <div class="narr-ctx">
+      <p class="narr-ctx-label">Growth & Revenue</p>
+      <p class="narr-ctx-title">Papernest<br>Barcelona, 2025</p>
+    </div>
+    <div class="narr-body">
+      Cross-sell operations lacked targeting logic, limiting conversion and pipeline visibility.
+      <span class="arrow">→</span>
+      Designed and implemented a CRM segmentation model and drove its adoption across Sales teams.
+      <span class="arrow">→</span>
+      Owned execution across Sales Ops and Finance stakeholders. Built ARR/churn dashboards adopted as primary decision tool.
+      <span class="arrow">→</span>
+      <span class="narr-result">+5% conversion uplift. Full pipeline visibility across markets.</span>
+    </div>
+  </div>
+
+  <div class="narrative-item" data-delay="80">
+    <div class="narr-ctx">
+      <p class="narr-ctx-label">Operations Consulting</p>
+      <p class="narr-ctx-title">Wine Distribution SME<br>Tarragona, 2025–26</p>
+    </div>
+    <div class="narr-body">
+      Seven-figure acquisition with fragmented, undocumented processes across sales, logistics and finance — blocking execution on both sides.
+      <span class="arrow">→</span>
+      Acted as operational link between both management teams. Built unified information architecture and integrated AI-assisted workflows.
+      <span class="arrow">→</span>
+      <span class="narr-result">Transition executed. Owned the full cycle from diagnosis to implementation. One critical process cut from 5 days to under 2 hours.</span>
+    </div>
+  </div>
+
+  <div class="narrative-item" data-delay="160">
+    <div class="narr-ctx">
+      <p class="narr-ctx-label">Policy & Data Analysis</p>
+      <p class="narr-ctx-title">Organization of American States<br>Washington D.C., 2021–22</p>
+    </div>
+    <div class="narr-body">
+      The Ombudsperson's office had zero structured measurement, making it impossible to demonstrate institutional impact or allocate resources.
+      <span class="arrow">→</span>
+      Designed the first-ever performance system from scratch. Cross-functional analytical resource for Legal, HR and Finance simultaneously.
+      <span class="arrow">→</span>
+      <span class="narr-result">Outputs presented directly to senior leadership across 35 member states. Owned hypothesis through delivery, no handoffs.</span>
+    </div>
+  </div>
+
+  <div class="narrative-item" data-delay="240">
+    <div class="narr-ctx">
+      <p class="narr-ctx-label">Co-founder</p>
+      <p class="narr-ctx-title">Fundación TrasPAZar<br>Colombia, 2020–21</p>
+    </div>
+    <div class="narr-body">
+      Built a pro bono consulting initiative from zero in post-conflict Colombia.
+      <span class="arrow">→</span>
+      Acquired 4 client projects. Coordinated 15 volunteers across 4 countries.
+      <span class="arrow">→</span>
+      <span class="narr-result">Designed and delivered structured workshops for ~20 participants with measurable objectives.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 TOOLS ── -->
+<section id="s-tools">
+  <p class="section-number">04 — Tools & operating system</p>
+  <div class="tools-split reveal">
+    <div>
+      <p class="tools-col-label">Technical stack</p>
+      <ul class="tools-list">
+        <li>SQL · Google BigQuery · Looker Studio</li>
+        <li>Power BI · Salesforce CRM · Notion</li>
+        <li>LLM automation workflows — daily use</li>
+        <li>AI-native: integrated into real operational workflows, not just prompting</li>
+      </ul>
+    </div>
+    <div>
+      <p class="tools-col-label">How I actually work</p>
+      <ul class="tools-list">
+        <li>Structure ambiguous problems before solving them</li>
+        <li>Cross-functional by instinct, connecting dots other specialists don't see</li>
+        <li>Comfortable working directly with senior leadership, translating priorities into execution (OAS, Papernest)</li>
+        <li>Bias for action with analytical rigor as foundation</li>
+        <li>Spanish (native) · English C1 · Catalan intermediate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 DEPTH + EDUCATION ── -->
+<section id="s-depth">
+  <p class="section-number">05 — Analytical depth & formation</p>
+  <div class="edge-edu-grid reveal">
+    <div>
+      <h2 class="edge-title">The structural<br><em>reason</em><br>things fail.</h2>
+      <div class="edge-body">
+        Master's thesis (grade: <strong>9.5/10</strong>) used network analysis to map how knowledge moves between research institutions and commercial actors. Core finding: <strong>bottlenecks are almost never technical — they are relational and informational.</strong><br><br>
+        I apply this same lens in operations: identifying structural bottlenecks and translating them into execution priorities — not symptoms, causes.<br><br>
+        Selected for the <strong>BIDI Research Fellowship</strong> (competitive); declined to pursue applied business roles.
+      </div>
+    </div>
+    <div>
+      <p class="edu-col-label">Education</p>
+      <div class="edu-item">
+        <h3 class="edu-item-title">MSc Entrepreneurship<br>& Innovation</h3>
+        <p class="edu-item-sub">
+          Universitat Rovira i Virgili · 2025<br>
+          Thesis: 9.5/10 · Santander Excellence Scholarship<br>
+          BIDI Research Fellowship (selected; declined)
+        </p>
+      </div>
+      <div class="edu-item">
+        <h3 class="edu-item-title">BSc Economics</h3>
+        <p class="edu-item-sub">
+          Universidad Nacional de Colombia · 2019<br>
+          Teaching Assistant, Economic & Financial Analysis
+        </p>
+      </div>
+      <div class="edu-item">
+        <h3 class="edu-item-title">Diploma in Leadership<br>& Management</h3>
+        <p class="edu-item-sub">
+          Australian Pacific College · 2023–24<br>
+          Advanced Project Management & Data-Driven Decision Making
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 06 CTA ── -->
+<section class="cta-section" id="s-cta">
+  <p class="section-number">06 — Next step</p>
+  <div class="reveal">
+    <h2 class="cta-statement">
+      If you're looking for someone<br>
+      who can structure ambiguity,<br>
+      align teams and drive execution<br>
+      <em>from inside the decision.</em>
+    </h2>
+    <p style="font-size:14px; color:rgba(245,244,240,0.55); margin-bottom:40px; max-width:520px; line-height:1.8;">
+      I work best when I'm close to the decision, not downstream from it. That's where the real leverage is.
+    </p>
+    <div class="cta-contacts">
+      <div>
+        <p class="cta-contact-label">Email</p>
+        <p class="cta-contact-value">msepulvedac1@gmail.com</p>
+      </div>
+      <div>
+        <p class="cta-contact-label">Phone</p>
+        <p class="cta-contact-value">(+34) 624 48 66 98</p>
+      </div>
+      <div>
+        <p class="cta-contact-label">Based in</p>
+        <p class="cta-contact-value">Barcelona · Open to Madrid & A Coruña</p>
+      </div>
+      <div>
+        <p class="cta-contact-label">LinkedIn</p>
+        <p class="cta-contact-value">linkedin.com/in/sepulveda-michael</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">Michael Sepúlveda</span>
+  <div class="footer-meta">
+    Tokio School · Operations & Strategy Associate<br>
+    April 2026
+  </div>
+</footer>
+
+<script>
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const s = document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    prog.style.width = (h > 0 ? (s / h) * 100 : 0) + '%';
+  }, { passive: true });
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateNum(el) {
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const dur = 1100;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      el.textContent = prefix + Math.round(easeOut(t) * target) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+
+      if (el.classList.contains('stat-item')) {
+        const delay = parseInt(el.dataset.delay || 0);
+        setTimeout(() => {
+          el.classList.add('visible');
+          const num = el.querySelector('[data-target]');
+          if (num) animateNum(num);
+        }, delay);
+        io.unobserve(el);
+        return;
+      }
+
+      if (el.classList.contains('think-item')) {
+        const delay = parseInt(el.dataset.delay || 0);
+        setTimeout(() => el.classList.add('visible'), delay);
+        io.unobserve(el);
+        return;
+      }
+
+      if (el.classList.contains('narrative-item')) {
+        const delay = parseInt(el.dataset.delay || 0);
+        setTimeout(() => el.classList.add('visible'), delay);
+        io.unobserve(el);
+        return;
+      }
+
+      el.classList.add('visible');
+      io.unobserve(el);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.stat-item, .think-item, .narrative-item, .reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
