@@ -442,6 +442,105 @@
   }
 
   .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav {
+      padding: 16px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hero {
+      min-height: auto;
+      padding: 100px 20px 40px;
+    }
+    .hero-title {
+      font-size: clamp(40px, 14vw, 64px);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 16px;
+    }
+    .hero-meta-item {
+      padding-right: 0;
+    }
+    .hero-meta-item:not(:last-child) {
+      border-right: none;
+      margin-right: 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-scroll-hint {
+      display: none;
+    }
+    section {
+      padding: 72px 20px;
+    }
+    .narrative-section {
+      padding: 0 20px;
+    }
+    .narrative-section .section-number {
+      padding-top: 72px;
+    }
+    .section-number {
+      margin-bottom: 40px;
+    }
+    .stats-grid,
+    .think-grid,
+    .tools-split,
+    .edge-content,
+    .edu-grid,
+    .edge-edu-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .stat-item,
+    .think-item {
+      padding: 0 0 24px 0;
+      margin-right: 0;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .stat-item:last-child,
+    .think-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .narrative-item {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 32px 0;
+    }
+    .tools-col-label {
+      margin-bottom: 20px;
+    }
+    .edge-body {
+      border-left: none;
+      padding-left: 0;
+    }
+    .edu-item-title {
+      font-size: 20px;
+    }
+    .cta-statement {
+      font-size: clamp(24px, 8vw, 36px);
+    }
+    .cta-contacts {
+      flex-direction: column;
+      gap: 24px;
+    }
+    footer {
+      padding: 32px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .footer-meta {
+      text-align: left;
+    }
+  }
 </style>
 </head>
 <body>
